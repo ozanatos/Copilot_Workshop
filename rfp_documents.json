@@ -1,22 +1,32 @@
 [
   {
     "id": 1,
-    "title": "Test RFP 1",
-    "company": "Test Company A",
-    "description": "This is a test RFP document",
-    "requirements": null,
-    "contact": null,
-    "deadline": "2024-12-31",
-    "budget": "$50,000"
+    "title": "Advanced Data Analytics and Business Intelligence Platform Development",
+    "company": "Global Trade Insights",
+    "description": "Global Trade Insights, a multinational logistics firm, is seeking proposals from qualified vendors to develop an advanced Data Analytics and Business Intelligence (BI) platform. The platform aims to unify disparate data streams, provide actionable insights in real time, and support strategic decision-making across the organization. The project involves evaluating current data infrastructure, designing a scalable system architecture, and developing a robust analytics framework with a focus on flexibility, scalability, and user empowerment. The solution should include features like dynamic dashboards, interactive reports, predictive analytics, and self-service capabilities, while ensuring data security and compliance with regulations such as GDPR and CCPA.",
+    "requirements": "• Consolidate transactional records, logistics data, IoT sensor feeds, external market indicators, and other critical information sources into a single analytical framework.\n• Provide dynamic dashboards, interactive reports, and advanced analytical tools.\n• Support real-time streaming analytics and batch processing.\n• Ensure system resilience with failover strategies, disaster recovery plans, and continuous monitoring.\n• Enable a self-service analytics model with user-friendly interfaces, customizable dashboards, drag-and-drop reporting tools, and interactive data exploration features.\n• Include extensive documentation, user training sessions, and support resources.\n• Implement stringent security protocols, including data encryption, robust access control, continuous monitoring, audit trails, and compliance with industry standards and regulations.\n• Provide a detailed roadmap covering all project phases, including data assessment, design, development, deployment, and post-launch maintenance.\n• Ensure seamless integration with existing systems and establish modern data governance policies.\n• Demonstrate experience in deploying BI solutions for complex, data-driven environments, with case studies and references.\n• Propose creative enhancements such as real-time predictive analytics, machine learning algorithms for anomaly detection, and natural language interfaces for data querying.",
+    "contact": "Name: Elena Martinez\nTitle: Chief Data Officer\nEmail: elena.martinez@globaltradeinsights.com\nPhone: (555) 678-9012",
+    "deadline": "April 5, 2025",
+    "budget": "$250,000 to $400,000"
   },
   {
     "id": 2,
-    "title": "Test RFP 2",
-    "company": "Test Company B",
-    "description": "Another test RFP document",
-    "requirements": null,
-    "contact": null,
-    "deadline": "2024-11-30",
-    "budget": "$75,000"
+    "title": "Custom Customer Relationship Management (CRM) System Implementation",
+    "company": "Acme Solutions",
+    "description": "Acme Solutions is seeking experienced vendors to design and implement a custom CRM system tailored to their unique business processes. The system should centralize customer-related data, integrate with existing enterprise systems, and provide advanced analytics and reporting capabilities. The project includes system design, data migration, testing, deployment, and training, with a focus on scalability, flexibility, and security. The goal is to enhance customer engagement, operational efficiency, and provide a personalized experience for clients.",
+    "requirements": "• Custom CRM system tailored to unique business processes\n• Centralized hub for customer interactions\n• Integration with existing enterprise systems (marketing automation tools, customer support ticketing platforms, sales force automation systems)\n• Advanced data analytics and reporting capabilities\n• Automated workflow capabilities to streamline processes\n• Scalability and flexibility for future growth\n• Data migration with minimal disruption and maintained data integrity\n• Comprehensive training program for diverse team members\n• Ongoing technical support and system maintenance\n• High standards of data protection (encryption, secure authentication, role-based access controls)\n• Backup and disaster recovery plan\n• Detailed cost breakdown and realistic project timeline\n• Case studies and references from previous successful implementations\n• Risk management approach",
+    "contact": "Name: Michael Richards\nEmail: michael.richards@acmesolutions.com\nPhone: (555) 234-5678",
+    "deadline": "April 1, 2025",
+    "budget": "$150,000 to $250,000"
+  },
+  {
+    "id": 3,
+    "title": "Comprehensive Enterprise Resource Planning (ERP) Implementation",
+    "company": "Manufacturing Innovations Inc.",
+    "description": "Manufacturing Innovations Inc., a mid-sized manufacturing firm, is seeking experienced ERP solution providers to implement a comprehensive ERP system. The goal is to unify processes, enhance data visibility, and streamline operations across production, supply chain management, accounting, human resources, and customer relations. The project involves evaluating current IT infrastructure, designing a scalable ERP architecture, configuring the system, migrating data, and providing training and support. The solution must ensure security, regulatory compliance, and scalability for future needs.",
+    "requirements": "• Extensive evaluation of current IT infrastructure and operational workflows\n• Design of a scalable ERP system architecture\n• Configuration of the ERP solution to align with operational needs\n• Development of robust data migration strategies\n• Intuitive reporting and analytics tools for monitoring key performance indicators\n• Change management strategies for phased implementation, employee training, and post-launch support\n• Proven methodologies for risk mitigation and contingency planning\n• Flexibility to scale and integrate with future technologies and business processes\n• State-of-the-art security protocols, including access controls, data encryption, and audit logging\n• Compliance with industry standards and regulatory requirements\n• Detailed training plan with on-site sessions, user manuals, and post-implementation support\n• Ongoing system maintenance, periodic updates, performance monitoring, and scalability enhancements",
+    "contact": "Name: Laura Greene\nEmail: laura.greene@manufacturinginnovations.com\nPhone: (555) 789-0123",
+    "deadline": "March 15, 2025",
+    "budget": "$200,000 to $300,000"
   }
 ]

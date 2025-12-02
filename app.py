@@ -26,6 +26,9 @@ if 'chat_history' not in st.session_state:
 if 'documents' not in st.session_state:
     st.session_state.documents = load_rfp_documents()
 
+if 'processed_files' not in st.session_state:
+    st.session_state.processed_files = set()
+
 # Main title
 st.title("📄 RFP Document Processor")
 st.markdown("Upload RFP documents and chat with them using AI")
@@ -41,6 +44,48 @@ uploaded_file = st.sidebar.file_uploader(
     help="Upload RFP documents in .txt format"
 )
 
+# Process uploaded file
+if uploaded_file is not None:
+    # Create unique file identifier
+    file_id = f"{uploaded_file.name}_{uploaded_file.size}"
+    
+    # Check if file has already been processed
+    if file_id not in st.session_state.processed_files:
+        try:
+            # Read the text content
+            text_content = uploaded_file.read().decode('utf-8')
+            
+            # Get Azure OpenAI client
+            client = get_client()
+            
+            # Extract RFP information using AI
+            with st.spinner("🤖 Processing document with AI..."):
+                extracted_rfp = extract_rfp_info(text_content, client)
+            
+            # Assign next available ID
+            extracted_rfp.id = get_next_rfp_id(st.session_state.documents)
+            
+            # Append to documents list
+            st.session_state.documents.append(extracted_rfp)
+            
+            # Persist to JSON file
+            save_rfp_documents(st.session_state.documents)
+            
+            # Mark file as processed
+            st.session_state.processed_files.add(file_id)
+            
+            # Show success message
+            st.success(f"✅ Successfully processed and saved: **{extracted_rfp.title}** from **{extracted_rfp.company}** (ID: {extracted_rfp.id})")
+            
+            # Force rerun to update the sidebar
+            st.rerun()
+            
+        except Exception as e:
+            st.error(f"❌ Error processing file: {str(e)}")
+    else:
+        # File already processed, show info
+        st.info(f"📄 File '{uploaded_file.name}' has already been processed.")
+
 # Control buttons
 st.sidebar.subheader("🔄 Actions")
 if st.sidebar.button("🗑️ Clear Chat", use_container_width=True):
@@ -50,6 +95,7 @@ if st.sidebar.button("🗑️ Clear Chat", use_container_width=True):
 
 if st.sidebar.button("🗂️ Clear Documents", use_container_width=True):
     st.session_state.documents = []
+    st.session_state.processed_files = set()  # Also clear processed files
     save_rfp_documents([])
     st.success("All documents cleared!")
     st.rerun()
@@ -106,11 +152,12 @@ with chat_container:
                 "- 'What are the key requirements in the uploaded RFPs?'")
 
 # Chat input placeholder (will be implemented in step 11)
+chat_input_disabled = len(st.session_state.documents) == 0
 st.text_input(
     "Ask about your RFP documents...", 
     key="chat_input",
-    disabled=True,
-    placeholder="Chat functionality will be enabled after file upload is implemented"
+    disabled=chat_input_disabled,
+    placeholder="Upload some documents first to enable chat functionality" if chat_input_disabled else "Ask questions about your RFP documents..."
 )
 
 # Debug section (expandable)
