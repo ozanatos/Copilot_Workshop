@@ -310,3 +310,99 @@ def get_tool_definitions() -> List[dict]:
             }
         }
     ]
+
+
+def get_completion(messages: List[dict], docs_context: str, client: AzureOpenAI) -> str:
+    """
+    Get chat completion with function calling support for RFP document operations.
+    
+    Args:
+        messages (List[dict]): List of chat messages with role and content
+        docs_context (str): Context containing available RFP documents (JSON or Markdown)
+        client (AzureOpenAI): Azure OpenAI client instance
+        
+    Returns:
+        str: Assistant's response or formatted tool output
+    """
+    # Prepend system message with document context
+    system_message = {
+        "role": "system",
+        "content": f"""You are an AI assistant helping with RFP (Request for Proposal) document analysis and management.
+
+Available RFP Documents:
+{docs_context}
+
+You can use the following tools to help users:
+- show_document_summary: Generate detailed summaries for specific document IDs
+- show_document_table: Generate overview tables for specific document IDs
+
+When users ask about specific documents, use the appropriate tools. For general questions, provide helpful responses based on the document context."""
+    }
+    
+    # Combine system message with user messages
+    full_messages = [system_message] + messages
+    
+    try:
+        # Get tool definitions
+        tools = get_tool_definitions()
+        
+        # Call Azure OpenAI with function calling
+        response = client.chat.completions.create(
+            model=os.getenv("AZURE_OPENAI_MODEL", "gpt-4o"),
+            messages=full_messages,
+            tools=tools,
+            tool_choice="auto",
+            temperature=0.7
+        )
+        
+        response_message = response.choices[0].message
+        
+        # Check if the response contains tool calls
+        if response_message.tool_calls:
+            # Process each tool call
+            tool_results = []
+            
+            for tool_call in response_message.tool_calls:
+                function_name = tool_call.function.name
+                function_args = json.loads(tool_call.function.arguments)
+                
+                if function_name == "show_document_summary":
+                    # Get the requested document IDs
+                    doc_ids = function_args.get("ids", [])
+                    documents = load_rfp_documents()
+                    
+                    # Find documents by ID and generate summaries
+                    summaries = []
+                    for doc_id in doc_ids:
+                        doc = next((d for d in documents if d.id == doc_id), None)
+                        if doc:
+                            summaries.append(show_document_summary(doc))
+                        else:
+                            summaries.append(f"Document with ID {doc_id} not found.")
+                    
+                    tool_results.append("\n\n---\n\n".join(summaries))
+                    
+                elif function_name == "show_document_table":
+                    # Get the requested document IDs
+                    doc_ids = function_args.get("ids", [])
+                    documents = load_rfp_documents()
+                    
+                    # Filter documents by ID
+                    filtered_docs = [d for d in documents if d.id in doc_ids]
+                    if not filtered_docs:
+                        tool_results.append(f"No documents found for IDs: {doc_ids}")
+                    else:
+                        tool_results.append(show_document_table(filtered_docs))
+                
+                else:
+                    tool_results.append(f"Unknown function: {function_name}")
+            
+            # Return combined tool results
+            return "\n\n".join(tool_results)
+        
+        else:
+            # Return the assistant's regular response
+            return response_message.content or "No response generated."
+            
+    except Exception as e:
+        return f"Error processing request: {str(e)}"
