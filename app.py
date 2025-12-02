@@ -94,10 +94,21 @@ if st.sidebar.button("🗑️ Clear Chat", use_container_width=True):
     st.rerun()
 
 if st.sidebar.button("🗂️ Clear Documents", use_container_width=True):
+    import os
+    from utils import RFP_DOCUMENTS_FILE
+    
+    # Clear session state
     st.session_state.documents = []
-    st.session_state.processed_files = set()  # Also clear processed files
-    save_rfp_documents([])
-    st.success("All documents cleared!")
+    st.session_state.processed_files = set()
+    
+    # Delete JSON file if it exists
+    if os.path.exists(RFP_DOCUMENTS_FILE):
+        os.remove(RFP_DOCUMENTS_FILE)
+    
+    # Reload empty list (this will create empty file or leave it non-existent)
+    st.session_state.documents = load_rfp_documents()
+    
+    st.success("All documents cleared and JSON file deleted!")
     st.rerun()
 
 # Document list in sidebar
