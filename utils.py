@@ -125,7 +125,7 @@ def show_document_table(docs: List[RFPDocument]) -> str:
         return "No documents available."
     
     table = "| ID | Title | Company | Deadline |\n"
-    table += "|----|----|----|----|\\n"
+    table += "|----|----|----|----|\n"
     
     for doc in docs:
         doc_id = str(doc.id) if doc.id is not None else "N/A"
@@ -133,7 +133,7 @@ def show_document_table(docs: List[RFPDocument]) -> str:
         company = doc.company if doc.company else "N/A"
         deadline = doc.deadline if doc.deadline else "N/A"
         
-        table += f"| {doc_id} | {title} | {company} | {deadline} |\\n"
+        table += f"| {doc_id} | {title} | {company} | {deadline} |\n"
     
     return table
 
