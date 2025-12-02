@@ -151,14 +151,46 @@ with chat_container:
                 "- 'Create a table comparing all documents'\n"
                 "- 'What are the key requirements in the uploaded RFPs?'")
 
-# Chat input placeholder (will be implemented in step 11)
+# Chat input
 chat_input_disabled = len(st.session_state.documents) == 0
-st.text_input(
-    "Ask about your RFP documents...", 
-    key="chat_input",
-    disabled=chat_input_disabled,
-    placeholder="Upload some documents first to enable chat functionality" if chat_input_disabled else "Ask questions about your RFP documents..."
+user_query = st.chat_input(
+    "Ask about your RFP documents..." if not chat_input_disabled else "Upload some documents first to enable chat",
+    disabled=chat_input_disabled
 )
+
+# Process user query
+if user_query and not chat_input_disabled:
+    # Append user message to chat history
+    user_message = ChatMessage(role="user", content=user_query)
+    st.session_state.chat_history.append(user_message)
+    
+    # Build document context as JSON
+    docs_context = json.dumps([doc.model_dump() for doc in st.session_state.documents], indent=2)
+    
+    # Prepare messages for completion
+    chat_messages = [{"role": msg.role, "content": msg.content} for msg in st.session_state.chat_history]
+    
+    try:
+        # Get Azure OpenAI client and call completion
+        client = get_client()
+        
+        with st.spinner("🤖 Thinking..."):
+            assistant_response = get_completion(chat_messages, docs_context, client)
+        
+        # Append assistant reply to chat history
+        assistant_message = ChatMessage(role="assistant", content=assistant_response)
+        st.session_state.chat_history.append(assistant_message)
+        
+        # Rerun to display updated conversation
+        st.rerun()
+        
+    except Exception as e:
+        st.error(f"❌ Error getting response: {str(e)}")
+        
+        # Add error message to chat history
+        error_message = ChatMessage(role="assistant", content=f"Sorry, I encountered an error: {str(e)}")
+        st.session_state.chat_history.append(error_message)
+        st.rerun()
 
 # Debug section (expandable)
 with st.expander("🔍 Debug Information"):
